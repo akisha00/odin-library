@@ -28,9 +28,10 @@ body > * {
     gap: 15px;
 }
 
-.grid > div {
+.grid > .book {
     border: solid #ff6a2a;
     color: #ff6a2a;
+    transition: color 0.3s ease-in, background-color 0.3s ease-in;
     border-radius: 12px;
     font-weight: bold;
     width: 200px;
@@ -45,6 +46,8 @@ body > * {
     align-self: center;
     margin: 10px;
 }
+
+
 
 dialog[open]{
     padding: 0;
@@ -86,4 +89,17 @@ button:hover{
 dialog > button {
     width: 80%;
     height: 30px;
+}
+#remove-button{
+    background-color:#7C3200;
+}
+
+.grid > .read{
+    background-color: #ff6a2a;
+    color:white;
+}
+
+.grid > .read > #read-button {
+    background-color: white;
+    color: #ff6a2a;
 }

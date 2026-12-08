@@ -7,6 +7,7 @@ function Book(name,author,description,pages){
     this.author = author
     this.description = description
     this.pages = pages
+    this.read = false
 }
 
 function addBookToLibrary(){
@@ -25,6 +26,17 @@ function removeBook(book,i)
     document.getElementById(i)?.remove
 }
 
+function readBook(book, i){
+    book.read = !book.read
+    const bookDiv = document.getElementById(i)
+    if (book.read) {
+            bookDiv.classList.add("read")
+    }else{
+        bookDiv.classList.remove("read")
+    }  
+
+}
+
 
 function renderBooks(){
     
@@ -34,17 +46,29 @@ function renderBooks(){
 
         const bookDiv = document.createElement("div")
         bookDiv.id = i
+        bookDiv.classList.add("book")
         const bookName = document.createElement("div")
         const bookAuthor = document.createElement("div")
         const bookPages = document.createElement("div")
 
         const readButton = document.createElement("button")
+        readButton.id = "read-button"
+        readButton.textContent = "Read"
+
         const removeButton = document.createElement("button")
 
+        removeButton.id = "remove-button"
+        removeButton.textContent = "Remove"
+
+        if (book.read) {
+            bookDiv.classList.add("read")
+        }
+        else{
+            bookDiv.classList.remove("read")
+        }  
 
         readButton.addEventListener("click", (event) => {
             readBook(book, bookDiv.id)
-            renderBooks()
         })
         removeButton.addEventListener("click", (event) => {
             removeBook(book, bookDiv.id)
@@ -55,9 +79,11 @@ function renderBooks(){
         bookPages.textContent = "Pages: " + book.pages
 
         bookDiv.append(bookName,bookAuthor,bookPages,readButton,removeButton)
+
         i++
+
         grid.append(bookDiv)
-        
+
         // const img = document.createElement("img")
         // img.src = "book.gif"
        // bookDiv.append(img)
